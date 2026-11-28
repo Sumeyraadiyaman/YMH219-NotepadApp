@@ -67,7 +67,6 @@ namespace YMH219_NotepadApp
             rtbContent.TextChanged += (s, e) => MarkDirty();
 
             autoSaveTimer.Tick += AutoSaveTimer_Tick;
-            Load += (s, e) => CreateBackground(); // Kontroller son boyutlarını aldıktan sonra çizilir
             Shown += (s, e) => LoadNotes();
             FormClosing += MainForm_FormClosing;
         }
@@ -485,6 +484,9 @@ namespace YMH219_NotepadApp
             Font = new Font("Segoe UI", 9.5F);
             DoubleBuffered = true;
 
+            // Desenli arka plan bir kez çizilip resim olarak kullanılır
+            BackgroundImage = PinkBackground.Create(ClientSize);
+            BackgroundImageLayout = ImageLayout.None;
 
             MenuStrip menu = BuildMenu();
 
@@ -597,20 +599,6 @@ namespace YMH219_NotepadApp
             menu.Items.Add(fileMenu);
             menu.Items.Add(formatMenu);
             return menu;
-        }
-
-        // Desenli arka planı bir kez çizer; yazıların ve kutuların arkası boş bırakılır
-        private void CreateBackground()
-        {
-            List<Rectangle> avoidAreas = Controls.Cast<Control>()
-                .Where(c => c is not MenuStrip)
-                .Select(c => Rectangle.Inflate(c.Bounds, 4, 4))
-                .ToList();
-
-            Image? old = BackgroundImage;
-            BackgroundImage = PinkBackground.Create(ClientSize, avoidAreas);
-            BackgroundImageLayout = ImageLayout.None;
-            old?.Dispose();
         }
 
         private void OpenNotesFolder()
