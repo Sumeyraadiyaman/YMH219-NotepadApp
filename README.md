@@ -80,9 +80,9 @@ Dosya ve serileştirme işlemleri `NoteRepository` içindedir; arayüz yalnızca
 
 ![Ana ekran](screenshots/ana-ekran.png)
 
-**Arama / kategori filtresi ve .txt dışa aktarma**
+**Kategori filtresi ("Ders" seçili)**
 
-![Arama ve dışa aktarma](screenshots/arama-disa-aktarma.png)
+![Kategori filtresi](screenshots/arama-disa-aktarma.png)
 
 ## Bilinen Sınırlamalar / Geliştirme Notları
 
