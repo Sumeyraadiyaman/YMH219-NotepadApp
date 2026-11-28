@@ -12,8 +12,9 @@ namespace YMH219_NotepadApp
         private static readonly Color BowColor = Color.FromArgb(225, 120, 140);
         private static readonly Color PetalColor = Color.FromArgb(170, 245, 160, 180);
 
-        // Verilen boyutta arka plan resmi üretir (bir kez çizilip saklanır, her seferinde yeniden çizilmez)
-        public static Bitmap Create(Size size)
+        // Verilen boyutta arka plan resmi üretir (bir kez çizilip saklanır, her seferinde yeniden çizilmez).
+        // avoidAreas: yazıların ve kutuların olduğu yerler; buralara süs çizilmez ki yazılar okunaklı kalsın.
+        public static Bitmap Create(Size size, IReadOnlyList<Rectangle> avoidAreas)
         {
             int width = Math.Max(1, size.Width);
             int height = Math.Max(1, size.Height);
@@ -26,8 +27,8 @@ namespace YMH219_NotepadApp
 
             // Sabit tohum (seed): her açılışta aynı desen çıksın
             Random random = new Random(2026);
-            DrawSparkles(g, width, height, random);
-            DrawDecorations(g, width, height, random);
+            DrawSparkles(g, width, height, random, avoidAreas);
+            DrawDecorations(g, width, height, random, avoidAreas);
 
             return bitmap;
         }
@@ -51,7 +52,7 @@ namespace YMH219_NotepadApp
         }
 
         // Küçük, yarı saydam parıltı noktaları
-        private static void DrawSparkles(Graphics g, int width, int height, Random random)
+        private static void DrawSparkles(Graphics g, int width, int height, Random random, IReadOnlyList<Rectangle> avoidAreas)
         {
             for (int i = 0; i < 260; i++)
             {
@@ -60,13 +61,16 @@ namespace YMH219_NotepadApp
                 float size = 1f + (float)random.NextDouble() * 1.8f;
                 int alpha = random.Next(50, 150);
 
+                if (IsBlocked(x, y, 0, avoidAreas))
+                    continue;
+
                 using SolidBrush dot = new SolidBrush(Color.FromArgb(alpha, 230, 140, 160));
                 g.FillEllipse(dot, x, y, size, size);
             }
         }
 
         // Kurdeleleri ve çiçekleri ızgaraya yakın ama düzensiz yerleştirir (eşit dağılsın, sıralı görünmesin)
-        private static void DrawDecorations(Graphics g, int width, int height, Random random)
+        private static void DrawDecorations(Graphics g, int width, int height, Random random, IReadOnlyList<Rectangle> avoidAreas)
         {
             const int step = 105;
 
@@ -78,12 +82,22 @@ namespace YMH219_NotepadApp
                     float py = y + random.Next(-30, 31);
                     float angle = random.Next(-35, 36);
 
+                    if (IsBlocked(px, py, 14, avoidAreas))
+                        continue; // Bir yazının veya kutunun üstüne geliyor, atla
+
                     if (random.Next(3) == 0)
                         DrawFlower(g, px, py, angle);
                     else
                         DrawBow(g, px, py, angle);
                 }
             }
+        }
+
+        // (x, y) noktası, çevresindeki "margin" piksellik payla birlikte yasak bir alana değiyor mu?
+        private static bool IsBlocked(float x, float y, int margin, IReadOnlyList<Rectangle> avoidAreas)
+        {
+            RectangleF item = new RectangleF(x - margin, y - margin, margin * 2, margin * 2);
+            return avoidAreas.Any(area => area.IntersectsWith(Rectangle.Ceiling(item)));
         }
 
         // Küçük kurdele: iki halka + iki uç + ortada düğüm
