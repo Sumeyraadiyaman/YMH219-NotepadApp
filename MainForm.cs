@@ -482,6 +482,11 @@ namespace YMH219_NotepadApp
             StartPosition = FormStartPosition.CenterScreen;
             BackColor = BackgroundColor;
             Font = new Font("Segoe UI", 9.5F);
+            DoubleBuffered = true;
+
+            // Desenli arka plan bir kez çizilip resim olarak kullanılır
+            BackgroundImage = PinkBackground.Create(ClientSize);
+            BackgroundImageLayout = ImageLayout.None;
 
             MenuStrip menu = BuildMenu();
 
@@ -556,6 +561,13 @@ namespace YMH219_NotepadApp
                 btnNew, btnSave, btnDelete, btnExport, chkAutoSave, lblStatus
             });
 
+            // Yazıların arkasında düz renk kutu kalmasın, desen görünsün
+            foreach (Control control in Controls)
+            {
+                if (control is Label || control is CheckBox)
+                    control.BackColor = Color.Transparent;
+            }
+
             // Menü en son eklenir ki pencerenin en üstüne yerleşsin
             Controls.Add(menu);
             MainMenuStrip = menu;
@@ -564,7 +576,7 @@ namespace YMH219_NotepadApp
         // Dosya ve Biçim menüleri (kısayol tuşlarıyla)
         private MenuStrip BuildMenu()
         {
-            MenuStrip menu = new MenuStrip { BackColor = Color.White };
+            MenuStrip menu = new MenuStrip { BackColor = Color.FromArgb(252, 236, 242) };
 
             ToolStripMenuItem fileMenu = new ToolStripMenuItem("Dosya");
             fileMenu.DropDownItems.Add(new ToolStripMenuItem("Yeni Not", null, (s, e) => NewNote(), Keys.Control | Keys.N));

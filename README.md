@@ -37,6 +37,7 @@ Notlar şu dosyada saklanır: `Belgeler\YMH219-NotepadApp\notlar.json`
 - **Kategori desteği:** Her nota kategori verilebilir, listede kategoriye göre filtrelenebilir.
 - **Otomatik kaydetme:** Açıksa, yazmayı bıraktıktan 1,5 saniye sonra not kendiliğinden kaydedilir.
 - **Zengin metin:** Kalın / İtalik / Altı çizili biçimlendirme (biçim RTF olarak saklanır)
+- **Desenli arka plan:** Pembe zemin, kurdeleler ve çiçekler resim dosyası kullanılmadan GDI+ ile kodla çizilir (`PinkBackground`).
 - **Kısayollar:** Ctrl+N (yeni), Ctrl+S (kaydet), Ctrl+E (dışa aktar), F5 (yeniden yükle), Ctrl+B / Ctrl+I / Ctrl+U (biçim)
 
 **Hata yönetimi**
@@ -52,6 +53,7 @@ Notlar şu dosyada saklanır: `Belgeler\YMH219-NotepadApp\notlar.json`
 | `Note` | Tek bir not: kimlik (`Guid`), başlık, düz ve biçimli içerik, kategori, oluşturma/düzenleme tarihi; arama eşleşmesi ve düz metin çıktısı |
 | `NoteRepository` | Notları `List<Note>` içinde yönetir; ekleme, güncelleme, silme, filtreleme; JSON kaydetme/yükleme; `.txt` dışa aktarma |
 | `LoadResult` | Yükleme sonucunu belirten enum (`Success`, `FileNotFound`, `Corrupted`) |
+| `PinkBackground` | Pencerenin desenli arka planını (pembe geçiş, kurdele, çiçek, parıltı) kodla çizer |
 | `MainForm` | Arayüz ve kullanıcı etkileşimi |
 
 Dosya ve serileştirme işlemleri `NoteRepository` içindedir; arayüz yalnızca bu sınıfın metotlarını çağırır. Dışarıya notlar `IReadOnlyList<Note>` olarak verilir, böylece liste yalnızca sınıfın kendi metotlarıyla değiştirilebilir.
